@@ -4,6 +4,8 @@ onboarding = false
 prefix = ";"
 open_notification_target = ""   # free up prefix+o
 last_pane = "prefix+o"
+swap_pane_left = "prefix+shift+h"
+swap_pane_right = "prefix+shift+l"
 focus_agent = "prefix+shift+1..9"
 switch_workspace = "prefix+alt+1..9"
 

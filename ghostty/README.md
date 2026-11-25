@@ -2,7 +2,7 @@
 
 Ghostty terminal config with coolnight palette, BlexMono Nerd Font, and an optional cursor-trail shader.
 
-The multiplexer auto-start lives in `mac/root/.zshrc` (currently `herdr`), not here — Ghostty just opens an interactive login zsh, so every zsh (Ghostty, VSCode terminal, wezterm, ssh) behaves the same.
+Ghostty opens an interactive login zsh at the shell prompt. Run `herdr` to attach manually.
 
 ## Deploy (Mac)
 

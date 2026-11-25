@@ -64,20 +64,6 @@ export PATH="$HOME/.local/bin:$PATH"
 export STARSHIP_CONFIG="$HOME/zsh/starship.toml"
 eval "$(starship init zsh)"
 
-# ── Auto-start multiplexer ───────────────────────────────────────────────────
-# herdr sets HERDR_PANE_ID inside its panes; ZELLIJ guard keeps a manually
-# started zellij session from spawning herdr in each of its panes.
-# REX_SESSION is set inside Rex panes — Rex is its own multiplexer, so herdr
-# must not nest there.
-if [[ -z "$HERDR_PANE_ID" ]] && [[ -z "$ZELLIJ" ]] && [[ -z "$REX_SESSION" ]] && [[ -o interactive ]]; then
-    herdr
-fi
-
-# Previous auto-start (revert by swapping the blocks):
-# if [[ -z "$ZELLIJ" ]] && [[ -o interactive ]]; then
-#     zellij
-# fi
-
 # ── Default editor ────────────────────────────────────────────────────────────
 export EDITOR=nvim
 export VISUAL=nvim

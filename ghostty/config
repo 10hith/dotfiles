@@ -75,12 +75,8 @@ copy-on-select = clipboard
 mouse-hide-while-typing = true
 mouse-scroll-multiplier = 1.5
 
-# --- Shell / multiplexer ---
-# No `command` override: Ghostty launches an interactive login zsh, which
-# sources ~/.zshrc — that's where the multiplexer (herdr) auto-starts, so the
-# same behaviour applies to every zsh (VSCode terminal, wezterm, ssh, ...).
-# `zsh -l -c <cmd>` is non-interactive and skips ~/.zshrc, hence not used.
-# command = /bin/zsh -l -c zellij
+# --- Shell ---
+# Ghostty launches an interactive login zsh. Run `herdr` to attach manually.
 shell-integration = zsh
 shell-integration-features = cursor,sudo,title
 
