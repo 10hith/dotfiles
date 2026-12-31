@@ -50,3 +50,7 @@ Copy below to nvim/lua/config
 
 Copy below to nvim/lua/plugins
 ~/.config/nvim/lua/plugins/*.lua
+
+Copy below to omniwm
+~/.config/omniwm/settings.luau
+~/.config/omniwm/init.luau

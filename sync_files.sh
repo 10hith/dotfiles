@@ -95,6 +95,12 @@ while IFS= read -r raw_line || [[ -n "$raw_line" ]]; do
     abs_dest="$repo_root/$dest"
     mkdir -p "$(dirname "$abs_dest")"
 
+    # Source is symlinked into the repo (e.g. ~/.config/nvim): already in sync.
+    if [[ "$source_path" -ef "$abs_dest" ]]; then
+      echo "Already in repo (same file): $dest"
+      continue
+    fi
+
     if [[ "$dest" == "root/.bashrc" ]]; then
       awk 'tolower($0) !~ /api_/ && $0 !~ /^export[[:space:]]+[A-Z0-9_]+=/ ' "$source_path" >"$abs_dest"
     else
