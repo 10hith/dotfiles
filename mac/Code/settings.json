@@ -84,6 +84,7 @@
     "explorer.confirmDelete": false,
     "git.autofetch": true,
     "claudeCode.preferredLocation": "panel",
-    "editor.accessibilitySupport": "on",
+    "editor.accessibilitySupport": "off",
     "workbench.colorTheme": "Catppuccin Macchiato",
+    "security.promptForRemoteFileProtocolHandling": false,
 }

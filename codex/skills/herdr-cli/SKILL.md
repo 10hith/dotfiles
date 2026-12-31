@@ -1,11 +1,11 @@
 ---
 name: herdr-cli
-description: Inspect named Herdr panes and logs, or control panes and agents when explicitly requested. Use for Herdr pane names or IDs and Herdr terminal workflows; do not start background work or delegate merely because Herdr is available. Session access requires HERDR_ENV=1.
+description: Inspect named Herdr panes and terminal logs, or launch and coordinate subagents in separate Herdr panes when explicitly requested. Use for Herdr pane, terminal, and worker tasks. Session access requires HERDR_ENV=1.
 ---
 
 # Herdr CLI
 
-Use the installed `herdr` CLI to resolve the user's pane name, read its output, and report relevant evidence. A request to fetch logs authorizes reading the requested panes; sending input or changing running processes requires a corresponding user request.
+Use the installed `herdr` CLI to inspect panes, run requested commands, or coordinate requested subagents. A request to fetch logs authorizes reading the requested panes. Sending input, changing running processes, and delegating work require a corresponding user request.
 
 ## Caller context and CLI discovery
 
@@ -19,7 +19,9 @@ Prefer `--current` for the caller, explicit IDs otherwise. After moving a pane, 
 
 Only when requested, split a sibling with `herdr pane split --current --direction right --cwd "$PWD" --no-focus`; choose `down` for narrow layouts. Use `.result.pane.pane_id`.
 
-Confirm an available foreground shell before `pane run` or `agent start`. Use pane commands for processes; agent commands for recognized agents. Consult `herdr --skill` for release-matched coordination details.
+Confirm the shell is at its interactive prompt before `pane run` or `agent start`. Use pane commands for ordinary processes and agent commands for recognized interactive agents. Consult `herdr --skill` for release-matched CLI details.
+
+For requested subagent work, read [Coordinating workers in Herdr](references/workers.md) for task ownership, pane creation, parallel dispatch, monitoring, and verified handoff.
 
 Bound waits with timeouts. `pane wait-output` can match old output; submission success and settled agent state do not prove task completion. Inspect output after timeout or `blocked` before retrying. Never launch helpers, answer approvals, close unrelated panes, grant repository trust, or stop servers without corresponding authorization.
 
@@ -58,4 +60,4 @@ On a missing target, inspect `herdr workspace list`, `herdr tab list`, or `herdr
 
 On `PermissionDenied` or `Operation not permitted`, use the execution environment's permission mechanism for the same read-only command. Do not restart Herdr or change socket permissions. If the server is unavailable, report it; do not launch an interactive Herdr session to fetch logs.
 
-Checked against installed Herdr 0.9.5. Recheck `herdr --version` and relevant command help when syntax differs. Sources: [official agent skill guide](https://herdr.dev/tui/docs/agent-skill/), [versioned upstream skill](https://github.com/herdrdev/herdr/blob/v0.9.5/skills/herdr/SKILL.md), and [CLI reference](https://herdr.dev/tui/docs/cli-reference/). Use `herdr --skill` to inspect the installed release's full skill; a log request does not authorize `pane run`, key sending, closing panes, or server updates.
+Checked against installed Herdr 0.9.5. Recheck `herdr --version` and relevant command help when syntax differs. [Official agent skill guide](https://herdr.dev/tui/docs/agent-skill/) · [Versioned upstream skill](https://github.com/herdrdev/herdr/blob/v0.9.5/skills/herdr/SKILL.md) · [CLI reference](https://herdr.dev/tui/docs/cli-reference/)

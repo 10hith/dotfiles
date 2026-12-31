@@ -518,6 +518,18 @@ rex.action{
   end,
 }
 rex.bind(";>a", "show_codex_agents")
+-- Open the model selector in Codex CLI or Claude Code from an empty prompt.
+rex.action{
+  name = "show_cli_model_selector",
+  title = "Show CLI Model Selector",
+  run = function(ctx, args)
+    -- Complete the slash command before submitting it to open the menu.
+    for _, key in ipairs({ "/", "m", "o", "d", "e", "l", "tab", "enter" }) do
+      rex.client.queue("pane.send_key", { key = key })
+    end
+  end,
+}
+rex.bind("alt+p", "show_cli_model_selector")
 rex.bind(";>shift+a", "client.sidebar.activity.by_priority")
 rex.unbind("cmd+/")
 rex.bind(";>b", "client.sidebar.toggle")

@@ -212,6 +212,8 @@ return function(state_path)
 
   rex.mode("pane_mark_set", { exclusive = true })
   rex.mode("pane_mark_jump", { exclusive = true })
+  -- Keeps the mode non-empty when no marks are configured yet, and lets Esc cancel the jump.
+  rex.bind("pane_mark_jump/esc", "client.mode.exit_all")
   for code = string.byte("a"), string.byte("z") do
     local letter = string.char(code)
     for _, shifted in ipairs({ false, true }) do

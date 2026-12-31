@@ -172,5 +172,15 @@
         "key": "ctrl+shift+g",
         "command": "-workbench.view.scm",
         "when": "workbench.scm.active"
+    },
+    {
+        "key": "shift+cmd+e",
+        "command": "-pgsql.runQuery",
+        "when": "editorTextFocus && !isInDiffEditor && editorLangId == 'sql' || editorTextFocus && !pgsql.migrationDiff.active && editorLangId == 'sql'"
+    },
+    {
+        "key": "shift+cmd+e",
+        "command": "-pgsql.migrationDiff.runTargetQuery",
+        "when": "editorTextFocus && isInDiffEditor && pgsql.migrationDiff.active && pgsql.migrationDiff.targetConnected"
     }
 ]

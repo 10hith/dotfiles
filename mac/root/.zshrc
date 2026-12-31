@@ -71,3 +71,8 @@ export VISUAL=nvim
 # Added by Devin
 export PATH="/Users/basavaraj/.codeium/windsurf/bin:$PATH"
 
+
+# T3 Code: disable telemetry (product events + relay tracing)
+export T3CODE_TELEMETRY_ENABLED=false
+export T3CODE_OTEL_SDK_DISABLED=true
+export OTEL_SDK_DISABLED=true
