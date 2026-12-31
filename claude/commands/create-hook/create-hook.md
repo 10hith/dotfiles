@@ -79,8 +79,8 @@ Then understand the context from the user's description and **only ask about det
    - PreToolUse: Can block operations (security, validation)
    - PostToolUse: Usually provide feedback only
 
-6. **Claude integration** (CRITICAL): "Should Claude Code automatically see and fix issues this hook detects?"
-   - If YES: Use `additionalContext` for error communication
+6. **Claude integration**: "Should Claude Code automatically see and fix issues this hook detects?"
+   - If YES: Use `hookSpecificOutput.additionalContext` for error communication
    - If NO: Use `suppressOutput: true` for silent operation
 
 7. **Context pollution**: "Should successful operations be silent to avoid noise?"
@@ -105,23 +105,21 @@ You should:
 **Key Implementation Standards:**
 
 - Read JSON from stdin (never use argv)
-- Use top-level `additionalContext`/`systemMessage` for Claude communication
+- Put `additionalContext` inside `hookSpecificOutput` with `hookEventName`; `systemMessage` and `suppressOutput` are top-level
 - Include `suppressOutput: true` for successful operations
 - Provide specific error counts and actionable feedback
 - Focus on changed files rather than entire codebase
 - Support common development workflows
 
-**⚠️ CRITICAL: Input/Output Format**
-
-This is where most hook implementations fail. Pay extra attention to:
+**Input/Output Format** (most hook failures come from getting these wrong)
 
 - **Input**: Reading JSON from stdin correctly (not argv)
-- **Output**: Using correct top-level JSON structure for Claude communication
+- **Output**: Using the correct JSON structure: `hookSpecificOutput` for `additionalContext`, top-level for `systemMessage`
 - **Documentation**: Consulting official docs for exact schemas when in doubt
 
 ### 4. Testing & Validation
 
-**CRITICAL: Test both happy and sad paths:**
+Test both the passing and the failing path:
 
 **Happy Path Testing:**
 
@@ -185,7 +183,7 @@ _Complete templates available at: https://docs.claude.com/en/docs/claude-code/ho
 - **stdin input**: `JSON.parse(process.stdin.read())`
 - **File filtering**: Check extensions before processing
 - **Success response**: `{continue: true, suppressOutput: true}`
-- **Error response**: `{continue: true, additionalContext: "error details"}`
+- **Error response**: `{continue: true, hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: "error details"}}`
 - **Block operation**: `exit(2)` in PreToolUse hooks
 
 **Hook Types by Use Case:**
